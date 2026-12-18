@@ -32,6 +32,7 @@ import {
   RestoreOutcomeDialog,
 } from './components/ImportAndBackupDialogs';
 import { PassStickerCard } from './components/PassStickerCard';
+import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
 import {
   PrintPassesDialog,
   StickerSettingsDialog,
@@ -692,7 +693,8 @@ export default function App() {
               })}
             </nav>
 
-            <div className="p-4 border-t border-[#C2CCC4]/70 dark:border-[#3A483F] space-y-2 text-xs text-[#424E45] dark:text-[#B8C4BB]">
+            <div className="p-4 border-t border-[#C2CCC4]/70 dark:border-[#3A483F] space-y-2.5 text-xs text-[#424E45] dark:text-[#B8C4BB]">
+              <PWAInstallButton variant="sidebar" />
               <div className="font-semibold text-[#151D17] dark:text-[#E2EAE4] truncate">
                 {resolveInstitutionTitle(institutionSettings)}
               </div>
@@ -716,6 +718,8 @@ export default function App() {
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
+                <PWAInstallButton variant="header" />
+
                 <button
                   type="button"
                   onClick={() => setDarkMode((d) => !d)}
@@ -1085,7 +1089,8 @@ export default function App() {
         />
       )}
 
-      {/* Toast Banner */}
+      {/* Offline Indicator & Toast Banner */}
+      <OfflineIndicator />
       {toastMessage && (
         <div className="fixed bottom-18 md:bottom-6 right-4 sm:right-6 z-50 max-w-sm rounded-xl bg-[#151D17] dark:bg-[#E2EAE4] text-white dark:text-[#151D17] px-4 py-2.5 text-xs font-semibold shadow-lg no-print">
           {toastMessage}
