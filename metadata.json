@@ -1,0 +1,6 @@
+{
+  "name": "GatePass Verify",
+  "description": "QR vehicle sticker verification, driver registration, expiration tracking, printable pass stickers, and bulk CSV import web application.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
